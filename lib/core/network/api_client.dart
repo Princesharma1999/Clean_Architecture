@@ -64,16 +64,24 @@ class ApiClient {
         if (data['email'] == 'test@example.com' &&
             data['password'] == '123456') {
           return {
-            'token': 'dummy_jwt_token',
-            'user': {'id': 1, 'name': 'Test User'}
+            'id': 'user_123',
+            'email': data['email'],
+            'name': 'Test User',
           };
         } else {
           return {
-            'token': null,
-            'user': null,
-            'error': 'Invalid credentials'
+            'id': null,
+            'email': null,
+            'name': null,
+            'error': 'Invalid credentials',
           };
         }
+      case '/register':
+        return {
+          'id': 'user_${DateTime.now().millisecondsSinceEpoch}',
+          'email': data['email'],
+          'name': data['name'],
+        };
       case '/feedback':
         return {'feedback': data};
       default:

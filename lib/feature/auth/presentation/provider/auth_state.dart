@@ -1,15 +1,14 @@
-
 import 'package:flutter_architecture/feature/auth/domain/entities/user_entity.dart';
 
 import '../../../../core/utils/resource.dart';
 
+// Authentication state management
 class AuthState {
-  Resource<UserEntity>? loginResponse;
+  final Resource<UserEntity>? loginResponse;
 
-  AuthState({this.loginResponse});
+  const AuthState({this.loginResponse});
 
-  AuthState copyWith({Resource<UserEntity>? loginResponse}){
+  AuthState copyWith({Resource<UserEntity>? loginResponse}) {
     return AuthState(loginResponse: loginResponse ?? this.loginResponse);
-
   }
 }
