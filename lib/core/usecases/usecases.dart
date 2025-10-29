@@ -12,3 +12,4 @@ abstract class UseCaseNoParams<Type> {
 class NoParams {
   const NoParams();
 }
+
